@@ -16,12 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.intento1.outputs.page_url || steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
+      - name: Esperar a que GitHub registre la copia
+        run: sleep 15
+      - id: intento1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar antes del segundo intento
+        if: steps.intento1.outcome == 'failure'
+        run: sleep 45
       - id: despliegue
+        if: steps.intento1.outcome == 'failure'
         uses: actions/deploy-pages@v4
