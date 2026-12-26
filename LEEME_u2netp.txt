@@ -1,0 +1,5 @@
+u2netp.onnx — modelo U^2-Net (version pequena) para separar a la persona del fondo.
+Autores: Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan, Osmar R. Zaiane, Martin Jagersand.
+Proyecto original: https://github.com/xuebinqin/U-2-Net  (licencia Apache 2.0)
+Fichero ONNX distribuido por el proyecto rembg: https://github.com/danielgatis/rembg (licencia MIT)
+Se usa solo para quitar el fondo de las fotos que sube el usuario en el poster y la ficha del jugador.
